@@ -6,10 +6,10 @@
     <title>Rogério Godinho | Official Website</title>
     <!-- Carregando Tailwind CSS para estilização rápida -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Carregando Font Awesome para ícones (como o carrinho de compras) -->
+    <!-- Carregando Font Awesome para ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Configuração base de fontes (opcional, tenta replicar uma fonte limpa) -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Fontes -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -19,6 +19,19 @@
         .bg-custom-dark { background-color: #1a1b1e; }
         .text-custom-gold { color: #c4a77d; }
         
+        /* Classe para ocultar as secções inativas */
+        .hidden-section { display: none !important; }
+        
+        /* Animação suave ao mudar de página */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Efeito de papel nas bordas (opcional) */
         .torn-paper-edge {
              background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 20" preserveAspectRatio="none"><path d="M0,0 v20 q10,-10 20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0 v-20 Z" fill="%23ffffff"/></svg>') repeat-x;
              background-size: 50px 20px;
@@ -29,39 +42,60 @@
              z-index: 10;
         }
         
-        /* Ocultar scrollbar mantendo a funcionalidade */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
+        /* Menu Ativo */
+        .nav-link.active {
+            color: #000;
+            font-weight: 600;
+            border-bottom: 1px solid #000;
         }
-        .no-scrollbar {
-            -ms-overflow-style: none;  /* IE and Edge */
-            scrollbar-width: none;  /* Firefox */
+
+        /* Classes Utilitárias Adicionais */
+        .text-justify-custom {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+        
+        .tracking-widest-custom {
+            letter-spacing: 0.3em;
+        }
+
+        /* Estilização específica para as descrições na página Discografia */
+        .discografia-item p {
+            color: #666;
+            font-size: 0.8rem;
+            line-height: 1.4;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .press-kit-text p {
+            margin-bottom: 1rem;
         }
     </style>
 </head>
 <body class="bg-white min-h-screen flex flex-col font-sans">
 
-    <header class="bg-white py-6 px-4 md:px-8 flex flex-col md:flex-row justify-between items-center sticky top-0 z-50">
+    <!-- CABEÇALHO / MENU -->
+    <header class="bg-white py-6 px-4 md:px-8 flex flex-col md:flex-row justify-between items-center sticky top-0 z-50 border-b border-gray-100">
         
         <!-- Logótipo / Nome -->
-        <div class="text-xl md:text-2xl tracking-[0.2em] md:tracking-[0.3em] font-light text-black mb-6 md:mb-0 w-full md:w-auto text-center md:text-left">
+        <div onclick="showPage('home')" class="cursor-pointer text-xl md:text-2xl tracking-[0.2em] md:tracking-[0.3em] font-light text-black mb-6 md:mb-0 w-full md:w-auto text-center md:text-left">
             ROGÉRIO GODINHO
         </div>
         
-        <!-- Menu de Navegação e Idiomas -->
+        <!-- Menu de Navegação -->
         <div class="flex flex-col items-center md:items-end w-full md:w-auto">
-            <!-- Menu de Links -->
-            <nav class="flex flex-wrap justify-center md:justify-end gap-4 md:gap-6 text-[11px] md:text-xs uppercase tracking-widest text-gray-800 font-normal mb-4">
-                <a href="#" class="hover:text-gray-500 transition-colors">Home</a>
-                <a href="#" class="hover:text-gray-500 transition-colors">Bio</a>
-                <a href="#" class="hover:text-gray-500 transition-colors">Videos</a>
-                <a href="#" class="hover:text-gray-500 transition-colors">Discografia</a>
-                <a href="#" class="hover:text-gray-500 transition-colors">Loja Online</a>
-                <a href="#" class="hover:text-gray-500 transition-colors">Press Kit</a>
-                <a href="#" class="hover:text-gray-500 transition-colors">More</a>
+            <nav class="flex flex-wrap justify-center md:justify-end gap-4 md:gap-6 text-[11px] md:text-xs uppercase tracking-widest text-gray-500 font-normal mb-4">
+                <a href="#" onclick="showPage('home')" class="nav-link active hover:text-black transition-colors" data-target="home">Home</a>
+                <a href="#" onclick="showPage('bio')" class="nav-link hover:text-black transition-colors" data-target="bio">Bio</a>
+                <a href="#" onclick="showPage('videos')" class="nav-link hover:text-black transition-colors" data-target="videos">Videos</a>
+                <a href="#" onclick="showPage('discografia')" class="nav-link hover:text-black transition-colors" data-target="discografia">Discografia</a>
+                <a href="#" onclick="showPage('loja')" class="nav-link hover:text-black transition-colors" data-target="loja">Loja Online</a>
+                <a href="#" onclick="showPage('presskit')" class="nav-link hover:text-black transition-colors" data-target="presskit">Press Kit</a>
+                <a href="#" onclick="showPage('agenda')" class="nav-link hover:text-black transition-colors" data-target="agenda">Agenda</a>
+                <a href="#" onclick="showPage('contatos')" class="nav-link hover:text-black transition-colors" data-target="contatos">Contatos</a>
             </nav>
 
-            <!-- Seleção de Idioma (PT/EN) -->
             <div class="flex border border-gray-300 rounded-sm overflow-hidden text-[10px] w-fit">
                 <button class="bg-gray-600 text-white px-3 py-1 font-semibold">PT</button>
                 <button class="bg-gray-200 text-gray-600 px-3 py-1 hover:bg-gray-300 transition-colors">EN</button>
@@ -69,77 +103,953 @@
         </div>
     </header>
 
-    <main class="flex-grow flex flex-col items-center">
+    <main class="flex-grow flex flex-col items-center w-full">
         
-        <section class="w-full max-w-[1400px] bg-custom-dark flex justify-center mt-4">
-            <div class="w-full relative">
-                <!-- Imagem extraída do site Wix -->
-                <img src="https://static.wixstatic.com/media/5811c7_2161f364de06443ca9634e9e0d16ed4d~mv2.jpg/v1/fill/w_980,h_344,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/We%20Change%20-%20Banners_Site.jpg" alt="Rogério Godinho - We Change Album" class="w-full h-auto object-cover">
-            </div>
-        </section>
+        <!-- ================= PÁGINA: HOME ================= -->
+        <div id="page-home" class="page-section w-full fade-in flex flex-col items-center">
+            <!-- BANNER PRINCIPAL (WE CHANGE) -->
+            <section class="w-full max-w-[1400px] flex justify-center mt-4 mb-10 px-4">
+                <div class="w-full max-w-5xl relative">
+                    <img src="https://static.wixstatic.com/media/5811c7_2161f364de06443ca9634e9e0d16ed4d~mv2.jpg" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/1200x400/1a1b1e/c4a77d?text=Banner+We+Change';" 
+                         alt="Rogério Godinho - We Change Album" 
+                         class="w-full h-auto object-cover border-b-8 border-gray-100">
+                    
+                    <!-- Capa Flutuante e Ícone de Compra -->
+                    <div class="absolute -bottom-16 left-1/2 transform -translate-x-1/2 flex items-center gap-6">
+                        <div class="bg-white p-1 shadow-lg border border-gray-200">
+                            <img src="https://static.wixstatic.com/media/5811c7_05c0ef14ccce475ebb465f1712a146f4~mv2.jpg" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/100x100/1a1b1e/ffffff?text=Capa';" 
+                                 alt="We Change CD Cover" 
+                                 class="w-24 h-24 object-cover">
+                        </div>
+                        <a href="#" onclick="showPage('loja')" class="w-12 h-12 rounded-full border border-gray-400 flex items-center justify-center text-gray-700 hover:bg-gray-100 transition-all bg-white cursor-pointer shadow-sm">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
 
-        <section class="w-full bg-white relative pb-16 flex flex-col items-center">
-            
-            <!-- Efeito visual de papel rasgado nas bordas se necessário -->
-            <div class="w-full max-w-[1400px]">
-                <img src="https://static.wixstatic.com/media/5811c7_b64817454e174241ac3d02a9ea78f831~mv2.png/v1/fill/w_980,h_156,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Efeito%20Rasgado.png" class="w-full h-auto object-cover mt-[-1px] opacity-80" alt="Efeito decorativo">
-            </div>
-
-            <div class="max-w-4xl w-full mx-auto flex flex-col items-center justify-center -mt-16 md:-mt-24 relative z-20">
+            <!-- SINGLE VIROU SILÊNCIO -->
+            <section class="w-full bg-white pt-24 pb-12 px-4 flex flex-col items-center text-center mt-8">
+                <h3 class="text-xs uppercase tracking-[0.2em] text-black font-medium mb-8">NEW SINGLE "VIROU SILÊNCIO" IS OUT NOW</h3>
                 
-                <!-- Capa do CD -->
-                <div class="bg-white p-2 shadow-2xl transition-transform duration-300 hover:scale-105 mb-6">
-                    <img src="https://static.wixstatic.com/media/5811c7_05c0ef14ccce475ebb465f1712a146f4~mv2.jpg/v1/fill/w_206,h_206,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/WeChange_Capa%20(sem%20vinco)_RGB_200px.jpg" alt="We Change CD Cover" class="w-32 h-32 md:w-48 md:h-48 object-cover">
+                <div class="max-w-2xl w-full mx-auto">
+                    <img src="https://static.wixstatic.com/media/5811c7_2df94d3a24ed4b3c9b7754b5df510ec8~mv2.png" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x600/f9fafb/333333?text=Virou+Silêncio';" 
+                         alt="Capa Virou Silêncio" 
+                         class="w-full max-w-[500px] h-auto mx-auto mb-8 shadow-sm">
                 </div>
 
-                <!-- Botão Comprar -->
-                <a href="#" class="flex flex-col items-center group cursor-pointer">
-                    <div class="w-12 h-12 md:w-16 md:h-16 rounded-full border border-gray-400 flex items-center justify-center text-gray-700 group-hover:bg-gray-100 transition-all">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-5 h-5 md:w-6 md:h-6">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
-                        </svg>
+                <div class="flex gap-4 mb-20">
+                    <a href="https://open.spotify.com/artist/6SKhjfskd7fwoosksF1fNP" target="_blank" class="flex flex-col items-center group cursor-pointer">
+                        <div class="w-12 h-12 rounded-full border border-gray-400 flex items-center justify-center text-gray-700 group-hover:bg-gray-100 transition-all">
+                            <i class="fa-solid fa-headphones"></i>
+                        </div>
+                        <span class="text-[9px] uppercase mt-2 tracking-widest text-gray-600">Stream It<br>Now</span>
+                    </a>
+                    <a href="#" onclick="showPage('videos')" class="flex flex-col items-center group cursor-pointer">
+                        <div class="w-12 h-12 rounded-full border border-gray-400 flex items-center justify-center text-gray-700 group-hover:bg-gray-100 transition-all">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                        <span class="text-[9px] uppercase mt-2 tracking-widest text-gray-600">Video<br>Clip</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- LISTA DE SINGLES COM BANNERS -->
+            <div class="w-full max-w-7xl mx-auto flex flex-col gap-12 pb-20">
+                
+                <!-- ONCE UPON A TIME -->
+                <div class="w-full relative">
+                    <div class="w-full h-32 md:h-48 overflow-hidden bg-gray-100 mb-6 relative">
+                        <!-- Imagem de Fundo Desfocada/Água/Natureza -->
+                        <img src="https://placehold.co/1200x300/e5e7eb/a1a1aa?text=Banner+Once+Upon+A+Time" alt="Background Once Upon a Time" class="w-full h-full object-cover opacity-60">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <h3 class="text-xs uppercase tracking-[0.2em] text-black font-semibold mb-4 bg-white/80 px-4 py-1">SINGLE "ONCE UPON A TIME"</h3>
+                            <a href="https://open.spotify.com/artist/6SKhjfskd7fwoosksF1fNP" target="_blank" class="flex flex-col items-center group cursor-pointer">
+                                <div class="w-10 h-10 rounded-full border border-gray-800 bg-white/90 flex items-center justify-center text-gray-800 group-hover:bg-white transition-all">
+                                    <i class="fa-solid fa-headphones"></i>
+                                </div>
+                                <span class="text-[9px] uppercase mt-2 tracking-widest text-gray-800 font-bold drop-shadow-md">Stream It<br>Now</span>
+                            </a>
+                        </div>
                     </div>
-                    <span class="text-[10px] md:text-xs uppercase mt-2 tracking-[0.2em] text-gray-600">Buy CD/MP3</span>
+                </div>
+
+                <!-- LOVE IS ART -->
+                <div class="w-full relative">
+                    <div class="w-full h-32 md:h-48 overflow-hidden bg-gray-100 mb-6 relative">
+                         <!-- Imagem de Fundo (Pessoas sentadas estilo pintura) -->
+                        <img src="https://placehold.co/1200x300/f3f4f6/d1d5db?text=Banner+Love+Is+Art" alt="Background Love Is Art" class="w-full h-full object-cover opacity-70">
+                         <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <h3 class="text-xs uppercase tracking-[0.2em] text-black font-semibold mb-4 bg-white/80 px-4 py-1">SINGLE "LOVE IS ART"</h3>
+                            <a href="https://open.spotify.com/artist/6SKhjfskd7fwoosksF1fNP" target="_blank" class="flex flex-col items-center group cursor-pointer">
+                                <div class="w-10 h-10 rounded-full border border-gray-800 bg-white/90 flex items-center justify-center text-gray-800 group-hover:bg-white transition-all">
+                                    <i class="fa-solid fa-headphones"></i>
+                                </div>
+                                <span class="text-[9px] uppercase mt-2 tracking-widest text-gray-800 font-bold">Stream It<br>Now</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WE CHANGE -->
+                <div class="w-full relative bg-gray-50 py-10 flex flex-col items-center border-y border-gray-200">
+                    <h3 class="text-xs uppercase tracking-[0.2em] text-black font-semibold mb-6">SINGLE "WE CHANGE"</h3>
+                    <a href="https://open.spotify.com/artist/6SKhjfskd7fwoosksF1fNP" target="_blank" class="flex flex-col items-center group cursor-pointer">
+                        <div class="w-12 h-12 rounded-full border border-gray-400 flex items-center justify-center text-gray-700 group-hover:bg-gray-100 transition-all bg-white">
+                            <i class="fa-solid fa-headphones"></i>
+                        </div>
+                        <span class="text-[9px] uppercase mt-2 tracking-widest text-gray-600">Stream It<br>Now</span>
+                    </a>
+                </div>
+
+                <!-- NEIGHBOURS OF MY FEAR -->
+                <div class="w-full relative py-10 flex flex-col items-center">
+                    <h3 class="text-xs uppercase tracking-[0.2em] text-black font-semibold mb-6">SINGLE "NEIGHBOURS OF MY FEAR"</h3>
+                    <div class="flex gap-6">
+                        <a href="https://open.spotify.com/artist/6SKhjfskd7fwoosksF1fNP" target="_blank" class="flex flex-col items-center group cursor-pointer">
+                            <div class="w-12 h-12 rounded-full border border-gray-400 flex items-center justify-center text-gray-700 group-hover:bg-gray-100 transition-all">
+                                <i class="fa-solid fa-headphones"></i>
+                            </div>
+                            <span class="text-[9px] uppercase mt-2 tracking-widest text-gray-600 text-center">Stream It<br>Now</span>
+                        </a>
+                        <a href="#" onclick="showPage('videos')" class="flex flex-col items-center group cursor-pointer">
+                            <div class="w-12 h-12 rounded-full border border-gray-400 flex items-center justify-center text-gray-700 group-hover:bg-gray-100 transition-all">
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                            <span class="text-[9px] uppercase mt-2 tracking-widest text-gray-600 text-center">Video<br>Clip</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- SOS PLANET -->
+                <div class="w-full relative bg-gray-50 py-10 flex flex-col items-center border-y border-gray-200">
+                    <h3 class="text-xs uppercase tracking-[0.2em] text-black font-semibold mb-6">SINGLE "SOS PLANET"</h3>
+                    <div class="flex gap-6">
+                        <a href="https://open.spotify.com/artist/6SKhjfskd7fwoosksF1fNP" target="_blank" class="flex flex-col items-center group cursor-pointer">
+                            <div class="w-12 h-12 rounded-full border border-gray-400 flex items-center justify-center text-gray-700 group-hover:bg-gray-100 transition-all bg-white">
+                                <i class="fa-solid fa-headphones"></i>
+                            </div>
+                            <span class="text-[9px] uppercase mt-2 tracking-widest text-gray-600 text-center">Stream It<br>Now</span>
+                        </a>
+                        <a href="#" onclick="showPage('videos')" class="flex flex-col items-center group cursor-pointer">
+                            <div class="w-12 h-12 rounded-full border border-gray-400 flex items-center justify-center text-gray-700 group-hover:bg-gray-100 transition-all bg-white">
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                            <span class="text-[9px] uppercase mt-2 tracking-widest text-gray-600 text-center">Video<br>Clip</span>
+                        </a>
+                        <a href="#" class="flex flex-col items-center group cursor-pointer">
+                            <div class="w-12 h-12 rounded-full border border-gray-400 flex items-center justify-center text-gray-700 group-hover:bg-gray-100 transition-all bg-white">
+                                <i class="fa-regular fa-file-lines"></i>
+                            </div>
+                            <span class="text-[9px] uppercase mt-2 tracking-widest text-gray-600 text-center">Read<br>Reviews</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- RESET -->
+                <div class="w-full relative bg-gray-200 py-12 flex flex-col items-center">
+                    <h3 class="text-xs uppercase tracking-[0.2em] text-black font-semibold mb-6">SINGLE "RESET"</h3>
+                    <div class="flex gap-6">
+                        <a href="https://open.spotify.com/artist/6SKhjfskd7fwoosksF1fNP" target="_blank" class="flex flex-col items-center group cursor-pointer">
+                            <div class="w-12 h-12 rounded-full border border-gray-400 flex items-center justify-center text-gray-700 group-hover:bg-white transition-all bg-transparent">
+                                <i class="fa-solid fa-headphones"></i>
+                            </div>
+                            <span class="text-[9px] uppercase mt-2 tracking-widest text-gray-600 text-center">Stream It<br>Now</span>
+                        </a>
+                        <a href="#" onclick="showPage('videos')" class="flex flex-col items-center group cursor-pointer">
+                            <div class="w-12 h-12 rounded-full border border-gray-400 flex items-center justify-center text-gray-700 group-hover:bg-white transition-all bg-transparent">
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                            <span class="text-[9px] uppercase mt-2 tracking-widest text-gray-600 text-center">Video<br>Clip</span>
+                        </a>
+                        <a href="#" onclick="showPage('loja')" class="flex flex-col items-center group cursor-pointer">
+                            <div class="w-12 h-12 rounded-full border border-gray-400 flex items-center justify-center text-gray-700 group-hover:bg-white transition-all bg-transparent">
+                                <i class="fa-solid fa-cart-shopping"></i>
+                            </div>
+                            <span class="text-[9px] uppercase mt-2 tracking-widest text-gray-600 text-center">Buy<br>Song</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="w-full flex justify-center pb-8 gap-4 border-b border-gray-200 w-max mx-auto px-12 mb-4">
+                 <a href="https://open.spotify.com/artist/6SKhjfskd7fwoosksF1fNP" target="_blank" class="text-xl text-black hover:text-gray-500 transition-colors"><i class="fa-brands fa-spotify"></i></a>
+                 <a href="https://music.apple.com/us/artist/rog%C3%A9rio-godinho/1236136399" target="_blank" class="text-xl text-black hover:text-gray-500 transition-colors"><i class="fa-brands fa-apple"></i></a>
+                 <a href="https://www.instagram.com/rogerio.godinho.music" target="_blank" class="text-xl text-black hover:text-gray-500 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                 <a href="https://www.facebook.com/rogeriogodinhopage" target="_blank" class="text-xl text-black hover:text-gray-500 transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                 <a href="https://www.youtube.com/channel/UC6KZWwv52GjC-U7_zeoF-NA" target="_blank" class="text-xl text-black hover:text-gray-500 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+
+        </div>
+
+        <!-- ================= PÁGINA: BIO ================= -->
+        <div id="page-bio" class="page-section hidden-section w-full fade-in flex flex-col items-center py-20 px-4 md:px-8 max-w-6xl">
+            <div class="flex flex-col md:flex-row gap-16 items-start w-full">
+                <!-- Imagem -->
+                <div class="w-full md:w-1/2">
+                    <img src="https://static.wixstatic.com/media/5811c7_2161f364de06443ca9634e9e0d16ed4d~mv2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x800/e5e7eb/6b7280?text=Foto+Rogério+Godinho';" alt="Rogério Godinho ao Piano" class="w-full h-auto object-cover">
+                </div>
+                
+                <!-- Texto da Bio -->
+                <div class="w-full md:w-1/2 flex flex-col">
+                    <h2 class="text-4xl font-bold mb-8 text-black">Bio</h2>
+                    
+                    <div class="text-sm text-gray-700 leading-[1.8] space-y-5 text-justify-custom font-light">
+                        <p>Rogério Godinho é um artista multifacetado - pianista, cantor e compositor, cuja formação passou pela Universidade de Évora, Lemmensinstituut (Bélgica) e no Hot Club de Portugal, que tem na fotografia, nas filmagens e na poesia outras manifestações do seu universo artístico, como criador.</p>
+                        
+                        <p>Nos seus trabalhos e espectáculos procura sempre que haja uma forte ligação entre a mensagem e a música, servindo um conceito e uma estética que vai definindo.</p>
+                        
+                        <p>O seu novo álbum "We Change", que começou a ser divulgado a 9 de Dezembro de 2022, com o single "Reset", surge da necessidade que sentiu em ter a sua mensagem entendida para além da Língua Portuguesa, quebrando fronteiras numa arte em que, na realidade, estas não devem existir. Este disco é a prova que não devem, também, existir limites na criação, dado que cada pessoa tem em si muitas "outras personalidades" e facetas, devendo manifestá-las quando assim lhe fizer sentido.</p>
+                        
+                        <p>Em 2015, editou o seu primeiro trabalho discográfico - "ETERNO REGRESSO", num estilo distinto, também com música original por si composta e uma narrativa subjacente, em que transpareciam algumas das suas influências: o Fado, o Jazz e a Música Popular Brasileira (MPB), com muitos elementos clássicos também presentes. Tratou-se de um conceito maioritariamente intimista, onde a palavra, a imagem e a música são indissociáveis.</p>
+                        
+                        <p>Em 2017 editou uma música que compôs em homenagem a Bernardo Sassetti, artista que muito admirava, a que chamou "Para Sassetti".</p>
+                        
+                        <p>Mais recentemente, editou a sua composição "Évora, Cidade do Mundo", que fez parte do documentário do realizador Jorge de Sá, dedicado à distinção de Évora como cidade Património Mundial, por parte da UNESCO.</p>
+                        
+                        <p>A ligação da sua música à obra de Fernando Pessoa tem despertado interesse junto da "comunidade pessoana", nomeadamente, através da Casa Fernando Pessoa, onde já actuou por diversas vezes.</p>
+                        
+                        <p>A partir da edição do seu primeiro disco, "Eterno Regresso", teve a oportunidade de ver o seu trabalho apresentado nomeadamente na Antena 1, RTP, Rádio Amália, Rádio Nacional de Espanha e Rádio Clásica, ambas pertencentes à RTVE, de Espanha.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PÁGINA: VIDEOS ================= -->
+        <div id="page-videos" class="page-section hidden-section w-full fade-in flex flex-col items-center py-10 px-4 md:px-8 max-w-7xl">
+            <!-- Grid de Vídeos replicando a disposição da imagem -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+                
+                <!-- Linha 1 -->
+                <div class="w-full flex flex-col bg-white">
+                    <div class="aspect-video bg-gray-200 relative mb-2">
+                         <img src="https://placehold.co/600x338/1f2937/ffffff?text=Video+Thumbnail" class="w-full h-full object-cover">
+                         <div class="absolute inset-0 flex items-center justify-center"><i class="fa-regular fa-circle-play text-5xl text-white opacity-80"></i></div>
+                    </div>
+                    <h4 class="text-xs font-bold mt-1 uppercase">Entrevista à RTP - Bom Dia Portugal</h4>
+                    <p class="text-[10px] text-gray-500">Rogério Godinho fala sobre o novo álbum "We Change", o seu processo criativo e a necessidade de cantar em inglês para chegar a um público mais global.</p>
+                </div>
+                
+                <div class="w-full flex flex-col bg-white">
+                     <div class="aspect-video bg-gray-200 relative mb-2">
+                         <img src="https://placehold.co/600x338/1f2937/ffffff?text=Video+Thumbnail" class="w-full h-full object-cover">
+                         <div class="absolute inset-0 flex items-center justify-center"><i class="fa-regular fa-circle-play text-5xl text-white opacity-80"></i></div>
+                    </div>
+                    <h4 class="text-xs font-bold mt-1 uppercase">O Tempo Convida a Ir Longe - RTP</h4>
+                    <p class="text-[10px] text-gray-500">Apresentação ao vivo e entrevista no programa "O Tempo Convida", falando sobre a sua trajetória e o álbum "Eterno Regresso".</p>
+                </div>
+
+                <!-- Linha 2 -->
+                <div class="w-full flex flex-col bg-white">
+                     <div class="aspect-video bg-gray-200 relative mb-2">
+                         <img src="https://placehold.co/600x338/1f2937/ffffff?text=Video+Thumbnail" class="w-full h-full object-cover">
+                         <div class="absolute inset-0 flex items-center justify-center"><i class="fa-regular fa-circle-play text-5xl text-white opacity-80"></i></div>
+                    </div>
+                    <h4 class="text-xs font-bold mt-1 uppercase">Videoclipe "Neighbours of my Fear"</h4>
+                    <p class="text-[10px] text-gray-500">Videoclipe oficial do single "Neighbours of my Fear", com realização de Jorge de Sá. Uma narrativa visual que complementa a forte mensagem da canção.</p>
+                </div>
+                
+                <div class="w-full flex flex-col bg-white">
+                     <div class="aspect-video bg-gray-200 relative mb-2">
+                         <img src="https://placehold.co/600x338/1f2937/ffffff?text=Video+Thumbnail" class="w-full h-full object-cover">
+                         <div class="absolute inset-0 flex items-center justify-center"><i class="fa-regular fa-circle-play text-5xl text-white opacity-80"></i></div>
+                    </div>
+                    <h4 class="text-xs font-bold mt-1 uppercase">Videoclipe "SOS Planet"</h4>
+                    <p class="text-[10px] text-gray-500">Vídeo de consciencialização ambiental para o tema "SOS Planet". Imagens fortes que nos alertam para a necessidade urgente de mudar comportamentos.</p>
+                </div>
+
+                 <!-- Linha 3 (Virou Silêncio - Destaque) -->
+                 <div class="w-full flex flex-col bg-white col-span-1 md:col-span-2 my-4">
+                     <div class="aspect-video bg-gray-900 mb-2">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/tlM8-lqNDr4" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <!-- Linha 4 -->
+                <div class="w-full flex flex-col bg-white">
+                     <div class="aspect-[21/9] bg-gray-200 relative mb-2">
+                         <img src="https://placehold.co/800x342/1f2937/ffffff?text=Video+Thumbnail" class="w-full h-full object-cover">
+                         <div class="absolute inset-0 flex items-center justify-center"><i class="fa-regular fa-circle-play text-4xl text-white opacity-80"></i></div>
+                    </div>
+                    <h4 class="text-[11px] font-bold mt-1 uppercase">Teaser Oficial do Álbum "We Change"</h4>
+                </div>
+                
+                <div class="w-full flex flex-col bg-white">
+                     <div class="aspect-[21/9] bg-gray-200 relative mb-2">
+                         <img src="https://placehold.co/800x342/1f2937/ffffff?text=Video+Thumbnail" class="w-full h-full object-cover">
+                         <div class="absolute inset-0 flex items-center justify-center"><i class="fa-regular fa-circle-play text-4xl text-white opacity-80"></i></div>
+                    </div>
+                    <h4 class="text-[11px] font-bold mt-1 uppercase">Videoclipe "Love is Art"</h4>
+                </div>
+
+                <!-- Linha 5 -->
+                <div class="w-full flex flex-col bg-white">
+                     <div class="aspect-[21/9] bg-gray-200 relative mb-2">
+                         <img src="https://placehold.co/800x342/1f2937/ffffff?text=Video+Thumbnail" class="w-full h-full object-cover">
+                         <div class="absolute inset-0 flex items-center justify-center"><i class="fa-regular fa-circle-play text-4xl text-white opacity-80"></i></div>
+                    </div>
+                    <h4 class="text-[11px] font-bold mt-1 uppercase">Videoclipe "Once Upon a Time"</h4>
+                </div>
+                
+                <div class="w-full flex flex-col bg-white">
+                     <div class="aspect-[21/9] bg-gray-200 relative mb-2">
+                         <img src="https://placehold.co/800x342/1f2937/ffffff?text=Video+Thumbnail" class="w-full h-full object-cover">
+                         <div class="absolute inset-0 flex items-center justify-center"><i class="fa-regular fa-circle-play text-4xl text-white opacity-80"></i></div>
+                    </div>
+                    <h4 class="text-[11px] font-bold mt-1 uppercase">Sessão ao vivo no estúdio Namouche</h4>
+                </div>
+            </div>
+            
+            <div class="mt-12 mb-8">
+                 <button class="bg-transparent border border-gray-300 text-xs tracking-widest uppercase px-8 py-3 hover:bg-gray-100 transition-colors">Carregar Mais</button>
+            </div>
+        </div>
+
+        <!-- ================= PÁGINA: DISCOGRAFIA ================= -->
+        <div id="page-discografia" class="page-section hidden-section w-full fade-in flex flex-col items-center">
+            
+            <!-- Barra de Título Cinza -->
+            <div class="w-full bg-gray-100 py-6 text-center border-b border-gray-200 mb-12">
+                <h2 class="text-3xl text-black font-normal">Discografia</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl px-4">
+                
+                <!-- CD "We Change" -->
+                <div class="bg-white p-6 shadow-sm border border-gray-100 flex flex-col items-center text-center discografia-item">
+                    <img src="https://static.wixstatic.com/media/5811c7_05c0ef14ccce475ebb465f1712a146f4~mv2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/400x400/1a1b1e/ffffff?text=We+Change';" alt="CD We Change" class="w-full h-auto mb-6 cursor-pointer hover:opacity-90 transition-opacity" onclick="showPage('detalhe-wechange')">
+                    <h3 class="text-sm font-bold uppercase tracking-wide text-black mb-1">CD "We Change"</h3>
+                    <p>Novo álbum já disponível.</p>
+                    <a href="#" onclick="showPage('loja')" class="text-[10px] uppercase tracking-widest text-blue-900 font-semibold mt-auto hover:text-black">BUY CD OR DIGITAL</a>
+                </div>
+
+                <!-- Single "Reset" -->
+                <div class="bg-white p-6 shadow-sm border border-gray-100 flex flex-col items-center text-center discografia-item">
+                    <img src="https://placehold.co/400x400/0f766e/ffffff?text=RESET" alt="Single Reset" class="w-full h-auto mb-6">
+                    <h3 class="text-sm font-bold uppercase tracking-wide text-black mb-1">Single - "Reset"</h3>
+                    <p>Primeiro single do novo disco "We Change".</p>
+                    <div class="mt-auto flex gap-2 text-[10px] uppercase tracking-widest text-blue-900 font-semibold">
+                        <a href="#" class="hover:text-black">STREAM</a> | <a href="#" class="hover:text-black">DOWNLOAD</a>
+                    </div>
+                </div>
+
+                <!-- Álbum "Eterno Regresso" -->
+                <div class="bg-white p-6 shadow-sm border border-gray-100 flex flex-col items-center text-center discografia-item">
+                    <img src="https://placehold.co/400x400/e5e7eb/6b7280?text=Eterno+Regresso" alt="Eterno Regresso" class="w-full h-auto mb-6 cursor-pointer hover:opacity-90 transition-opacity" onclick="showPage('detalhe-eterno')">
+                    <h3 class="text-sm font-bold uppercase tracking-wide text-black mb-1">Álbum "Eterno Regresso"</h3>
+                    <p>15 músicas, 15 músicos, uma história. Uma narrativa desde a primeira à última faixa, ligando Lisboa ao Rio de Janeiro e São Paulo.</p>
+                    <div class="mt-auto flex gap-2 text-[10px] uppercase tracking-widest text-blue-900 font-semibold">
+                        <a href="#" class="hover:text-black">STREAM</a> | <a href="#" class="hover:text-black">DOWNLOAD</a> | <a href="#" class="hover:text-black">BUY CD</a>
+                    </div>
+                </div>
+
+                <!-- Single "Para Sassetti" -->
+                <div class="bg-white p-6 shadow-sm border border-gray-100 flex flex-col items-center text-center discografia-item">
+                    <img src="https://placehold.co/400x400/1f2937/ffffff?text=Para+Sassetti" alt="Para Sassetti" class="w-full h-auto mb-6">
+                    <h3 class="text-sm font-bold uppercase tracking-wide text-black mb-1">Single "Para Sassetti"</h3>
+                    <p>Editado em 2017.</p>
+                    <div class="mt-auto flex gap-2 text-[10px] uppercase tracking-widest text-blue-900 font-semibold">
+                        <a href="#" class="hover:text-black">STREAM</a> | <a href="#" class="hover:text-black">DOWNLOAD</a>
+                    </div>
+                </div>
+
+                <!-- Single "Évora" -->
+                <div class="bg-white p-6 shadow-sm border border-gray-100 flex flex-col items-center text-center discografia-item">
+                    <img src="https://placehold.co/400x400/374151/ffffff?text=Evora" alt="Evora Cidade do Mundo" class="w-full h-auto mb-6">
+                    <h3 class="text-sm font-bold uppercase tracking-wide text-black mb-1">Single "Évora, Cidade do Mundo"</h3>
+                    <p>Esta composição faz parte do documentário do realizador Jorge de Sá, dedicado à distinção de Évora como cidade Património Mundial, por parte da UNESCO.</p>
+                    <div class="mt-auto flex gap-2 text-[10px] uppercase tracking-widest text-blue-900 font-semibold">
+                        <a href="#" class="hover:text-black">STREAM</a> | <a href="#" class="hover:text-black">DOWNLOAD</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================= SUB-PÁGINA: DETALHE WE CHANGE ================= -->
+        <div id="page-detalhe-wechange" class="page-section hidden-section w-full fade-in flex flex-col items-center py-20 px-4 md:px-8 max-w-5xl">
+            <!-- Capa Grande -->
+            <div class="w-full max-w-[500px] mb-8">
+                <img src="https://static.wixstatic.com/media/5811c7_05c0ef14ccce475ebb465f1712a146f4~mv2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/500x500/1a1b1e/ffffff?text=We+Change';" alt="We Change Cover" class="w-full h-auto shadow-md">
+            </div>
+
+            <!-- Botões de Compra e Streaming (exatos ao print) -->
+            <div class="flex gap-8 items-center justify-center w-full mb-16 pb-12 border-b border-gray-200">
+                <a href="#" onclick="showPage('loja')" class="flex items-center gap-2 group cursor-pointer">
+                    <div class="w-10 h-10 rounded-full bg-black flex items-center justify-center text-white"><i class="fa-solid fa-cart-shopping"></i></div>
+                    <span class="text-xs uppercase tracking-widest text-black font-semibold">Buy Now</span>
+                </a>
+                <a href="https://open.spotify.com/artist/6SKhjfskd7fwoosksF1fNP" target="_blank" class="flex flex-col items-center text-[#1DB954] hover:opacity-80">
+                     <i class="fa-brands fa-spotify text-3xl"></i>
+                     <span class="text-[10px] font-bold mt-1 tracking-widest">Spotify</span>
+                </a>
+                <a href="https://music.apple.com/us/artist/rog%C3%A9rio-godinho/1236136399" target="_blank" class="hover:opacity-80">
+                    <!-- Placeholder simulando o botão da Apple Music -->
+                    <div class="border border-gray-300 rounded px-3 py-1 flex items-center gap-2">
+                        <i class="fa-brands fa-apple text-xl text-red-500"></i>
+                        <span class="text-xs font-semibold">Listen on<br>Apple Music</span>
+                    </div>
                 </a>
             </div>
-        </section>
 
-        <section class="w-full bg-white py-12 px-4 flex flex-col items-center text-center">
-            
-            <h3 class="text-xs md:text-sm uppercase tracking-[0.2em] text-black font-medium mb-10">NEW SINGLE "VIROU SILÊNCIO" IS OUT NOW</h3>
-            
-            <div class="max-w-4xl w-full mx-auto">
-                <img src="https://static.wixstatic.com/media/5811c7_2df94d3a24ed4b3c9b7754b5df510ec8~mv2.png/v1/fill/w_740,h_740,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Capa_Virou_Sil%C3%AAncio_1.png" alt="Capa Virou Silêncio" class="w-full max-w-[600px] h-auto mx-auto mb-16">
+            <!-- Seção "Conceito" -->
+            <div class="w-full flex flex-col items-start mb-16">
+                <h2 class="text-2xl font-normal mb-8 text-black">Conceito</h2>
+                <div class="text-sm text-gray-600 leading-relaxed text-justify-custom font-light space-y-4 w-full">
+                    <p>"WE CHANGE" é o segundo álbum de Rogério Godinho, depois de "Eterno Regresso", editado em 2015. Desta feita, será um EP, com seis temas originais, cantados em Inglês, respondendo à necessidade que sentiu de que a sua mensagem fosse entendida para além do universo da Língua Portuguesa. Musicalmente, este disco surge com uma sonoridade bem distinta do anterior, com uma vertente mais Pop e temáticas de espectro universal, como a preocupação ambiental, o mapa ou os direitos humanos.</p>
+                    
+                    <p>Este álbum começou a nascer em plena pandemia, numa altura em que a criação e a composição eram as únicas coisas que um músico poderia fazer para se sentir válido, tentando perspectivar um mundo pós-pandemia.</p>
+
+                    <p>"WE CHANGE" aborda a mudança sob diversos pontos de vista:</p>
+                    
+                    <ul class="list-disc pl-8 space-y-4 my-6">
+                        <li>aquela que acontece em cada indivíduo, na forma como encara os seus medos, como olha para o seu trajeto, como determinadas pessoas com quem se cruza na sua vida contribuem para o mudar;</li>
+                        <li>a mudança urgente que a Humanidade tem de realizar, na sua atitude perante a Natureza e o Planeta, para evitar a sua iminente e irremediável destruição (Música "SOS Planet");</li>
+                        <li>pequenas mudanças levadas a cabo por muitos indivíduos podem gerar uma mudança sensível no rumo da sociedade, que se deveria querer mais sustentável, inclusiva e preocupada com o outro. A mudança do todo depende de cada um fazer a sua parte.</li>
+                    </ul>
+
+                    <p>Rogério Godinho considera que "um artista, como criador de algo, tem o dever de colocar questões, as suas questões, fomentando a reflexão por parte do seu público". É, também, com essa perspectiva que surge este trabalho. Os assuntos abordados nas diversas músicas são vivenciados e interessam, de forma transversal, a grande parte dos cidadãos do mundo, qualquer que seja a sua origem.</p>
+
+                    <p>O primeiro single a ser divulgado foi o "Reset", que teve a participação da cantora Ana Stilwell, seguido de "SOS PLANET". Um dos temas chama-se "Love is Art" e foi inspirado na famosa performance "The Artist is Present", de Marina Abramovic, no Museu de Arte Moderna (MoMA) de New York, em 2010. Numa dessas performances, a artista foi surpreendida pela presença do seu ex-companheiro Ulay, depois de 22 anos sem se verem. E a "magia" aconteceu. Os olhos de ambos disseram tudo. Não foram precisas palavras.</p>
+
+                    <p>O CD físico ou digital já se encontra <a href="#" onclick="showPage('loja')" class="underline hover:text-black">disponível para venda</a>.</p>
+                </div>
             </div>
 
-            <!-- Incorporação do Vídeo do YouTube -->
-            <div class="w-full max-w-4xl mx-auto aspect-video mb-20 bg-gray-100 flex items-center justify-center">
-                <!-- Substituir o ID do vídeo pelo correto se este não for o exato -->
-                <iframe class="w-full h-full" src="https://www.youtube.com/embed/tlM8-lqNDr4?si=1H-yH78YQeB1hQj_" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <!-- Ficha Técnica -->
+            <div class="w-full flex flex-col items-start">
+                <h2 class="text-2xl font-normal mb-8 text-black">Ficha técnica</h2>
+                <div class="text-[13px] text-gray-500 leading-loose font-light space-y-1 w-full">
+                    <p>Produção Musical: Francisco Sales</p>
+                    <p>Composição, Produção Executiva: Rogério Godinho</p>
+                    <p>Arranjos: Rogério Godinho (todas as músicas), Francisco Sales (1,2,4,5)</p>
+                    <p>Letras: Rogério Godinho (2,3,6), Sam Azura (1,4,5), Ana Stilwell (2), Manuela Quaresma (2)</p>
+                    <p>Voz, Piano, Rhodes: Rogério Godinho (todas as músicas) | Voz: Ana Stilwell (2)</p>
+                    <p>Guitarras: Francisco Sales (1,2,4,5) | Baixo Eléctrico: Rui Pedro Pity (1,2,4) | Bateria: André Silva (1,2,4) | Violinos: Pedro Lopes (3), Daniel Bolito (3) | Viola: Joana Tavares (3) | Celos: César Gonçalves (3,5) | Contrabaixo: Miguel Menezes (3) | Trombones: Eduardo Lála (3) | Flugelhorn: Pedro Monteiro (3) | Flauta: Carlos Teixeira (3) | Clarinete: Miguel Costa (3)</p>
+                    <p>Mistura e Masterização: Mo Hausler</p>
+                    <p>Estúdio: Namouche</p>
+                    <p>Imagem 3D original da capa e booklet: Jorge de Sá</p>
+                    <p>Design Gráfico: Rogério Godinho, Crisálida Agency, Tiago Alves</p>
+                    <p>Sponsors: Fundo Cultural da Sociedade Portuguesa de Autores</p>
+                    <p>Fotografia: Sónia Godinho</p>
+                    <p>Site Oficial: www.rogeriogodinho.com</p>
+                    <p class="mt-4">© ℗ Rogério Godinho, 2023 | All Rights Reserved</p>
+                </div>
+            </div>
+             
+             <!-- Setas de navegação (visual) -->
+             <div class="w-full flex justify-center mt-20">
+                 <div class="w-10 h-10 rounded-full bg-gray-300 text-white flex items-center justify-center cursor-pointer hover:bg-gray-400" onclick="showPage('discografia')">
+                     <i class="fa-solid fa-angle-left"></i>
+                 </div>
+             </div>
+        </div>
+
+        <!-- ================= SUB-PÁGINA: DETALHE ETERNO REGRESSO ================= -->
+        <div id="page-detalhe-eterno" class="page-section hidden-section w-full fade-in flex flex-col items-center py-20 px-4 md:px-8 max-w-5xl">
+            <!-- Capa Grande -->
+            <div class="w-full max-w-[500px] mb-8 relative">
+                <img src="https://placehold.co/500x500/e5e7eb/6b7280?text=Eterno+Regresso" alt="Eterno Regresso Cover" class="w-full h-auto shadow-md">
+                <div class="absolute top-4 w-full text-center">
+                     <p class="text-[10px] tracking-widest text-black uppercase">Rogério Godinho</p>
+                     <p class="text-xs font-bold tracking-widest text-black uppercase mt-1">Eterno Regresso</p>
+                </div>
             </div>
 
-        </section>
-        
-        <section class="w-full flex flex-col items-center pb-20">
-             <a href="#" class="bg-amber-400 hover:bg-amber-500 text-black px-6 py-2 rounded-full font-bold text-sm tracking-wider flex items-center gap-2 transition-colors mb-16 shadow-md">
-                 <span>Donate</span>
-                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-             </a>
-        </section>
+            <!-- Botões de Compra e Streaming -->
+            <div class="flex gap-8 items-center justify-center w-full mb-16 pb-12 border-b border-gray-200">
+                <a href="#" onclick="showPage('loja')" class="flex items-center gap-2 group cursor-pointer">
+                    <div class="w-10 h-10 rounded-full bg-black flex items-center justify-center text-white"><i class="fa-solid fa-cart-shopping"></i></div>
+                    <span class="text-xs uppercase tracking-widest text-black font-semibold">Buy Now</span>
+                </a>
+                <a href="https://open.spotify.com/artist/6SKhjfskd7fwoosksF1fNP" target="_blank" class="flex flex-col items-center text-[#1DB954] hover:opacity-80">
+                     <i class="fa-brands fa-spotify text-3xl"></i>
+                     <span class="text-[10px] font-bold mt-1 tracking-widest">Spotify</span>
+                </a>
+                <a href="https://music.apple.com/us/artist/rog%C3%A9rio-godinho/1236136399" target="_blank" class="hover:opacity-80">
+                    <div class="border border-gray-300 rounded px-3 py-1 flex items-center gap-2">
+                        <i class="fa-brands fa-apple text-xl text-red-500"></i>
+                        <span class="text-xs font-semibold">Listen on<br>Apple Music</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Ficha Técnica -->
+            <div class="w-full flex flex-col items-start">
+                <h2 class="text-2xl font-normal mb-8 text-black">Ficha técnica</h2>
+                <div class="text-[13px] text-gray-500 leading-loose font-light space-y-4 w-full">
+                    <p>Produção Musical e Executiva, Direcção Artística e Arranjos, Composição: Rogério Godinho (excepto 8, 9, 13) | Sivuca (8) | T. Jobim, Chico Buarque (9) | Paulo de Carvalho (13)</p>
+                    
+                    <p>Letras: Rogério Godinho (3, 4, 6, 7, 10, 12, 14), José Régio (1), Paula Fonseca (2), Fernando Pessoa (5), Chico Buarque (8, 9), T. Jobim (9), A.Santos (13), J.Pessoa (13), P.Tordo (13)</p>
+                    
+                    <p>Engenharia de Som, Mistura e Masterização: Fernando Abrantes</p>
+                    
+                    <p>Vocal Coach: Rui de Matos</p>
+                    
+                    <p>Fotografia Do Projecto: Américo Lobato, Mariza Fonseca, Marco Maia, Rogério Godinho, Sónia Godinho, Paulo de Sousa</p>
+                    
+                    <p>Filmes do Projecto: Sérgio Marques, Mariza Fonseca e Marcella Nunes (Coletivo Pro), Marco Maia e Marília Lins, Rogério Godinho, Américo Lobato, André Godinho</p>
+                    
+                    <p>Design: Paulo H.</p>
+                    
+                    <p>Gravado nos estúdios: Timbuktu, Viagens a Marte, Space 2 Fases</p>
+                    
+                    <p>Piano e Voz: Rogério Godinho | Contrabaixo: André Ferreira (3, 4, 5, 7, 8, 10, 11, 13), Francisco Gaspar (14), Luzia Vieira (12,15) | Violoncelo: César Gonçalves (2, 3, 4, 6, 7, 8, 10, 12, 13, 15) | Bateria: André Mota (3, 4, 5, 7, 8, 10, 11) | Guitarra Portuguesa: David Ribeiro (2, 13, 14) | Violinos: Daniel Bolito (4, 6, 10, 12, 15), Pedro Lopes (4, 6) | Viola D'Arco: Leonor Fleming (4, 6, 10, 12, 15) | Guitarra Eléctrica: Francisco Sales (3) | Clarinete: Ricardo Toscano (4, 12, 15) | Oboé: Joana Bolito (12, 15) | Flauta Transversal: Carlos Teixeira (7) | Percussões: Tânia Lopes (7)</p>
+                    
+                    <p>Declamação Do Poema: Pedro Clemente Dos Reis (1)</p>
+                </div>
+            </div>
+             
+             <!-- Setas de navegação (visual) -->
+             <div class="w-full flex justify-center mt-20">
+                 <div class="w-10 h-10 rounded-full bg-gray-300 text-white flex items-center justify-center cursor-pointer hover:bg-gray-400" onclick="showPage('discografia')">
+                     <i class="fa-solid fa-angle-left"></i>
+                 </div>
+             </div>
+        </div>
+
+        <!-- ================= PÁGINA: LOJA ================= -->
+        <div id="page-loja" class="page-section hidden-section w-full fade-in flex flex-col items-center">
+            
+            <div class="w-full flex justify-end px-8 py-2">
+                 <div class="text-[10px] text-gray-500 uppercase flex items-center gap-2">SORT BY <i class="fa-solid fa-angle-down"></i></div>
+            </div>
+
+            <!-- Banners Topo Loja -->
+            <div class="flex flex-col md:flex-row gap-6 justify-center w-full max-w-4xl px-4 mb-16 mt-4">
+                 <div class="relative w-full md:w-1/2 bg-[#1b3145] text-white flex flex-col items-center justify-center h-48 cursor-pointer hover:opacity-90" onclick="showPage('detalhe-wechange')">
+                      <img src="https://static.wixstatic.com/media/5811c7_05c0ef14ccce475ebb465f1712a146f4~mv2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/100x100/1a1b1e/ffffff?text=Capa';" class="w-20 h-20 mb-2">
+                      <div class="absolute bottom-0 w-full bg-black/40 text-center py-2 text-xs uppercase tracking-widest">
+                          ALBUM "WE CHANGE" | CD ou MP3<br>(Physical CD or MP3)
+                      </div>
+                 </div>
+                 
+                 <div class="relative w-full md:w-1/2 bg-gray-100 flex flex-col items-center justify-center h-48 cursor-pointer hover:opacity-90" onclick="showPage('detalhe-eterno')">
+                      <img src="https://placehold.co/100x100/e5e7eb/6b7280?text=Capa" class="w-20 h-20 mb-2">
+                      <div class="absolute bottom-0 w-full bg-black/20 text-center py-2 text-xs uppercase tracking-widest text-black font-semibold">
+                          CD "ETERNO REGRESSO"
+                      </div>
+                 </div>
+            </div>
+
+            <h2 class="text-2xl font-normal mb-8 text-black">Featured Products</h2>
+
+            <!-- Grid de Produtos -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 w-full max-w-6xl px-4 text-center">
+                
+                <!-- Produto 1 -->
+                <div class="flex flex-col items-center">
+                    <div class="bg-gray-50 w-full aspect-square flex items-center justify-center mb-4 relative group">
+                        <img src="https://static.wixstatic.com/media/5811c7_05c0ef14ccce475ebb465f1712a146f4~mv2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/200x200/1a1b1e/ffffff';" class="w-2/3 h-2/3 object-contain shadow-md">
+                    </div>
+                    <h3 class="text-[10px] uppercase font-bold text-black mb-1 h-8">ÁLBUM "WE CHANGE" (CD Físico/Physical CD)</h3>
+                    <p class="text-sm font-semibold text-red-700 mb-3">€14.00</p>
+                    <button class="border border-gray-300 text-[10px] uppercase px-4 py-1 hover:bg-gray-100 w-fit">Buy Now</button>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="flex flex-col items-center">
+                    <div class="bg-gray-50 w-full aspect-square flex items-center justify-center mb-4 relative group">
+                        <img src="https://static.wixstatic.com/media/5811c7_05c0ef14ccce475ebb465f1712a146f4~mv2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/200x200/1a1b1e/ffffff';" class="w-2/3 h-2/3 object-contain shadow-sm">
+                    </div>
+                    <h3 class="text-[10px] uppercase font-bold text-black mb-1 h-8">"WE CHANGE" (Digital | MP3 + PDF)</h3>
+                    <p class="text-sm font-semibold text-red-700 mb-3">€12.00</p>
+                    <button class="border border-gray-300 text-[10px] uppercase px-4 py-1 hover:bg-gray-100 w-fit">Buy Now</button>
+                </div>
+
+                <!-- Produto 3 -->
+                <div class="flex flex-col items-center">
+                    <div class="bg-gray-50 w-full aspect-square flex items-center justify-center mb-4 relative group">
+                        <div class="flex -space-x-4">
+                            <img src="https://static.wixstatic.com/media/5811c7_05c0ef14ccce475ebb465f1712a146f4~mv2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/200x200/1a1b1e/ffffff';" class="w-20 h-20 shadow-md z-10">
+                            <img src="https://placehold.co/200x200/e5e7eb/6b7280?text=Capa" class="w-20 h-20 shadow-sm mt-4">
+                        </div>
+                    </div>
+                    <h3 class="text-[10px] uppercase font-bold text-black mb-1 h-8">PACK "WE CHANGE" + "ETERNO REGRESSO"</h3>
+                    <p class="text-sm font-semibold text-red-700 mb-3">€23.00</p>
+                    <button class="border border-gray-300 text-[10px] uppercase px-4 py-1 hover:bg-gray-100 w-fit">Buy Now</button>
+                </div>
+
+                <!-- Produto 4 -->
+                <div class="flex flex-col items-center">
+                    <div class="bg-gray-50 w-full aspect-square flex items-center justify-center mb-4 relative group overflow-hidden">
+                        <img src="https://placehold.co/300x300/1f2937/ffffff?text=Para+Sassetti" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-[10px] uppercase font-bold text-black mb-1 h-8">"Para Sassetti"</h3>
+                    <p class="text-sm font-semibold text-red-700 mb-3">€1.00</p>
+                    <button class="border border-gray-300 text-[10px] uppercase px-4 py-1 hover:bg-gray-100 w-fit">Buy Now</button>
+                </div>
+                
+                 <!-- Produto 5 -->
+                 <div class="flex flex-col items-center">
+                    <div class="bg-gray-50 w-full aspect-square flex items-center justify-center mb-4 relative group overflow-hidden">
+                        <img src="https://placehold.co/300x300/374151/ffffff?text=Evora" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-[10px] uppercase font-bold text-black mb-1 h-8">Évora, Cidade do Mundo<br>(Evora, City of the world)</h3>
+                    <p class="text-sm font-semibold text-red-700 mb-3">€1.20</p>
+                    <button class="border border-gray-300 text-[10px] uppercase px-4 py-1 hover:bg-gray-100 w-fit">Buy Now</button>
+                </div>
+
+                <!-- Produto 6 -->
+                <div class="flex flex-col items-center">
+                    <div class="bg-gray-50 w-full aspect-square flex items-center justify-center mb-4 relative group overflow-hidden">
+                        <img src="https://placehold.co/300x300/0f766e/ffffff?text=RESET" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-[10px] uppercase font-bold text-black mb-1 h-8">RESET</h3>
+                    <p class="text-sm font-semibold text-red-700 mb-3">€2.00</p>
+                    <button class="border border-gray-300 text-[10px] uppercase px-4 py-1 hover:bg-gray-100 w-fit">Buy Now</button>
+                </div>
+            </div>
+
+            <!-- Rodapé Loja -->
+            <div class="w-full flex justify-center gap-8 mt-24 mb-10 text-[10px] text-gray-500 uppercase tracking-widest border-t border-gray-100 pt-8">
+                 <div class="flex flex-col items-center cursor-pointer hover:text-black"><i class="fa-regular fa-user text-lg mb-2"></i>My Account</div>
+                 <div class="flex flex-col items-center cursor-pointer hover:text-black"><i class="fa-solid fa-truck text-lg mb-2"></i>Track Orders</div>
+                 <div class="flex flex-col items-center cursor-pointer hover:text-black"><i class="fa-regular fa-heart text-lg mb-2"></i>Favorites</div>
+                 <div class="flex flex-col items-center cursor-pointer hover:text-black"><i class="fa-solid fa-bag-shopping text-lg mb-2"></i>Shopping Bag</div>
+            </div>
+        </div>
+
+        <!-- ================= PÁGINA: PRESS KIT ================= -->
+        <div id="page-presskit" class="page-section hidden-section w-full fade-in flex flex-col items-center bg-[#eaeaea]">
+            
+            <!-- Bloco 1 (Topo Azul / Branco) -->
+            <div class="flex flex-col md:flex-row w-full min-h-[600px]">
+                <div class="w-full md:w-1/2 bg-[#64a5c9] p-8 md:p-16 flex flex-col justify-end">
+                    <!-- Espaço vazio como na imagem -->
+                </div>
+                <div class="w-full md:w-1/2 bg-white p-8 md:p-16 text-sm text-gray-600 font-light press-kit-text text-justify-custom leading-relaxed">
+                    <h2 class="text-3xl font-normal mb-8 text-black">Press Kit</h2>
+                    <h3 class="text-xl font-semibold text-black mb-4">Bio</h3>
+                    <p>Rogério Godinho é um artista multifacetado - pianista, cantor e compositor, cuja formação passou pela Universidade de Évora, Lemmensinstituut (Bélgica) e no Hot Club de Portugal, que tem na fotografia, nas filmagens e na poesia outras manifestações do seu universo artístico, como criador.</p>
+                    <p>Nos seus trabalhos e espectáculos procura sempre que haja uma forte ligação entre a mensagem e a música, servindo um conceito e uma estética que vai definindo.</p>
+                    <p>O seu novo álbum "We Change", que começou a ser divulgado a 9 de Dezembro de 2022, com o single "Reset", surge da necessidade que sentiu em ter a sua mensagem entendida para além da Língua Portuguesa, quebrando fronteiras numa arte em que, na realidade, estas não devem existir.</p>
+                    <p>Em 2015, editou o seu primeiro trabalho discográfico - "ETERNO REGRESSO", num estilo distinto, também com música original por si composta e uma narrativa subjacente, em que transpareciam algumas das suas influências: o Fado, o Jazz e a Música Popular Brasileira (MPB), com muitos elementos clássicos também presentes.</p>
+                    <p>A ligação da sua música à obra de Fernando Pessoa tem despertado interesse junto da "comunidade pessoana", nomeadamente, através da Casa Fernando Pessoa, onde já actuou por diversas vezes.</p>
+                </div>
+            </div>
+
+            <!-- Bloco 2 (Branco Esquerda / Capas Direita) -->
+            <div class="flex flex-col md:flex-row w-full min-h-[500px]">
+                 <div class="w-full md:w-1/2 bg-white p-8 md:p-16 text-xs text-gray-600 font-light press-kit-text text-justify-custom flex flex-col justify-center">
+                    <h3 class="text-lg font-bold text-black mb-4 uppercase tracking-widest">CD "We Change"<br>já à venda</h3>
+                    <p>A mensagem que as músicas de "We Change" transportam pretende, acima de tudo, alertar para a mudança urgente e iminente que a Humanidade tem de realizar na sua atitude perante a Natureza e o Planeta. Aborda a mudança em cada indivíduo e as pequenas mudanças levadas a cabo por muitos, que podem gerar uma mudança sensível no rumo da sociedade, que se deveria querer mais sustentável, inclusiva e preocupada com o outro.</p>
+                    <p>A capa, um projecto artístico desenvolvido especificamente para este trabalho e executada através de software 3D por Jorge de Sá, reflecte visualmente esta narrativa: dragões (neste caso, "monstros" que vivem em nós e que nos afectam e impedem de progredir) que tentam, a todo o custo, apoderar-se do nosso ser, impedindo que esse ser, representado pela imagem interior ("We Change"), possa brotar, crescer, evoluir, mudar.</p>
+                    <p>Neste disco, com arranjos e direcção musical de Francisco Sales (guitarrista conceituado), todos os instrumentos foram gravados por músicos com os quais Rogério Godinho sentiu que fariam todo o sentido, nesta sua viagem de mudança de sonoridade, que se apresenta mais Pop, não esquecendo, obviamente, as raízes clássicas e do Jazz que caracterizam a sua essência.</p>
+                    <div class="mt-4 uppercase tracking-widest text-[10px] font-bold">
+                        <a href="#" class="underline text-black mr-4">WEBSITE</a>
+                        <a href="#" class="underline text-black">FACEBOOK</a>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 bg-[#1b3145] relative overflow-hidden flex items-center justify-center p-8">
+                     <!-- Colagem de Capas (Simulada) -->
+                     <img src="https://static.wixstatic.com/media/5811c7_05c0ef14ccce475ebb465f1712a146f4~mv2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/400x400/1a1b1e/ffffff?text=Capa';" class="w-3/4 h-auto shadow-2xl rotate-[-5deg] z-10">
+                     <img src="https://static.wixstatic.com/media/5811c7_05c0ef14ccce475ebb465f1712a146f4~mv2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/300x300/1a1b1e/ffffff?text=Booklet';" class="w-2/4 h-auto shadow-2xl absolute top-10 right-10 rotate-[15deg] opacity-70">
+                </div>
+            </div>
+
+            <!-- Bloco 3 (Cinza / Imagem Árvore) -->
+            <div class="flex flex-col md:flex-row w-full min-h-[300px]">
+                 <div class="w-full md:w-1/2 bg-[#e8e8e8] p-8 md:p-16 text-xs text-gray-600 font-light press-kit-text flex flex-col justify-center">
+                    <h3 class="text-lg font-bold text-black mb-4 uppercase tracking-widest">Novo single<br>"Once Upon a Time"</h3>
+                    <p>O Quarto single de "We Change".</p>
+                    <p>Uma balada pop muito intimista que nos transporta, desde o primeiro momento, para a necessidade que todos temos (ou deveríamos ter) de nos revermos com a nossa criança interior, não esquecendo a magia do passado, e tentar, dessa forma, transformar o futuro.</p>
+                    <div class="mt-4 font-bold text-[10px] uppercase">
+                        FICHA TÉCNICA<br>
+                        Música, Letra, Piano: Rogério Godinho<br>
+                        Arranjos e Produção: Francisco Sales<br>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <img src="https://placehold.co/800x600/e5e7eb/a1a1aa?text=Imagem+Once+Upon+A+Time" class="w-full h-full object-cover opacity-80">
+                </div>
+            </div>
+
+             <!-- Bloco 4 (Cinza Claro / Imagem Love Is Art) -->
+             <div class="flex flex-col md:flex-row-reverse w-full min-h-[300px]">
+                 <div class="w-full md:w-1/2 bg-[#f4f4f4] p-8 md:p-16 text-xs text-gray-600 font-light press-kit-text flex flex-col justify-center">
+                    <h3 class="text-lg font-bold text-black mb-4 uppercase tracking-widest">Novo single<br>"Love is art"</h3>
+                    <p>Este tema foi inspirado na famosa performance "The Artist is Present", de Marina Abramovic, no Museu de Arte Moderna (MoMA) de New York, em 2010.</p>
+                    <p>O amor é uma arte, a arte de não desistir.</p>
+                    <div class="mt-4 font-bold text-[10px] uppercase">
+                        FICHA TÉCNICA<br>
+                        Música, Piano: Rogério Godinho<br>
+                        Letra: Sam Azura<br>
+                        Arranjos e Produção: Francisco Sales<br>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <img src="https://placehold.co/800x600/f3f4f6/d1d5db?text=Imagem+Love+Is+Art" class="w-full h-full object-cover opacity-80">
+                </div>
+            </div>
+
+            <!-- Bloco 5 (Cinza / Capa We Change) -->
+            <div class="flex flex-col md:flex-row w-full min-h-[400px]">
+                 <div class="w-full md:w-1/2 bg-[#e8e8e8] p-8 md:p-16 text-xs text-gray-600 font-light press-kit-text flex flex-col justify-center">
+                    <h3 class="text-lg font-bold text-black mb-4 uppercase tracking-widest">Lançado o single que<br>dá nome ao novo<br>álbum "We Change"</h3>
+                    <p>A mensagem central que intitula o álbum.</p>
+                    <p>A importância de mudar o paradigma de forma transversal.</p>
+                    <div class="mt-4 font-bold text-[10px] uppercase">
+                        FICHA TÉCNICA<br>
+                        Música, Piano: Rogério Godinho<br>
+                        Letra: Rogério Godinho<br>
+                        Arranjos e Produção: Francisco Sales<br>
+                        Violoncelo: César Gonçalves<br>
+                        Violino: Pedro Lopes, Daniel Bolito<br>
+                        Viola: Joana Tavares<br>
+                        Contrabaixo: Miguel Menezes<br>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 bg-[#d1d5db] flex items-center justify-center p-8">
+                    <img src="https://static.wixstatic.com/media/5811c7_05c0ef14ccce475ebb465f1712a146f4~mv2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/400x400/1a1b1e/ffffff';" class="w-2/3 h-auto shadow-2xl">
+                </div>
+            </div>
+
+             <!-- Bloco 6 (Branco / Fumo Preto) -->
+             <div class="flex flex-col md:flex-row-reverse w-full min-h-[300px]">
+                 <div class="w-full md:w-1/2 bg-white p-8 md:p-16 text-xs text-gray-600 font-light press-kit-text flex flex-col justify-center">
+                    <h3 class="text-lg font-bold text-black mb-4 uppercase tracking-widest">Single "Neighbours<br>of my Fear"</h3>
+                    <p>Este tema, "Neighbours of my Fear", que aborda as questões da ansiedade e dos medos internos (os "nossos vizinhos") com que convivemos e que, não raras vezes, nos impedem de ousar a mudança, foi ilustrado, em videoclipe, pelo realizador Jorge de Sá, com o qual já havia trabalhado anteriormente no tema "Évora, Cidade do Mundo".</p>
+                    <div class="mt-4 font-bold text-[10px] uppercase">
+                        FICHA TÉCNICA<br>
+                        Música, Letra, Piano: Rogério Godinho<br>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 bg-white flex items-center justify-center p-8">
+                    <img src="https://placehold.co/500x500/ffffff/1f2937?text=Fumo+Negro" class="w-2/3 h-auto">
+                </div>
+            </div>
+
+            <!-- Bloco 7 (Cinza / SOS Planet) -->
+            <div class="flex flex-col md:flex-row w-full min-h-[400px]">
+                 <div class="w-full md:w-1/2 bg-[#e8e8e8] p-8 md:p-16 text-xs text-gray-600 font-light press-kit-text flex flex-col justify-center border-t border-gray-400">
+                    <h3 class="text-lg font-bold text-black mb-4 uppercase tracking-widest">Música "SOS Planet"<br>alerta para os<br>desafios ambientais</h3>
+                    <p>Editado em Novembro de 2022, o single "SOS Planet" aborda um tema cada vez mais pertinente na sociedade em que vivemos: a necessidade urgente de a Humanidade mudar a sua atitude perante a Natureza e o Planeta, para evitar a sua iminente e irremediável destruição.</p>
+                     <p>O videoclipe, estreado no final do mesmo mês, traduz em imagens a urgência desta mesma mudança.</p>
+                    <div class="mt-4 font-bold text-[10px] uppercase">
+                        FICHA TÉCNICA<br>
+                        Música, Piano: Rogério Godinho<br>
+                        Letra: Sam Azura<br>
+                        Arranjos e Produção: Francisco Sales<br>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 bg-[#d1d5db] flex items-center justify-center p-8 border-t border-gray-400">
+                    <img src="https://static.wixstatic.com/media/5811c7_05c0ef14ccce475ebb465f1712a146f4~mv2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/400x400/1a1b1e/ffffff';" class="w-2/3 h-auto shadow-2xl">
+                </div>
+            </div>
+
+             <!-- Bloco 8 (Branco / Reset) -->
+             <div class="flex flex-col md:flex-row-reverse w-full min-h-[300px]">
+                 <div class="w-full md:w-1/2 bg-white p-8 md:p-16 text-xs text-gray-600 font-light press-kit-text flex flex-col justify-center">
+                    <h3 class="text-lg font-bold text-black mb-4 uppercase tracking-widest">Single "Reset"</h3>
+                    <p>O primeiro single revelado deste novo trabalho, lançado em finais de 2022, conta com a participação, em dueto, da cantora Ana Stilwell.</p>
+                    <p>O tema assume-se como o mote para uma necessária "arrumação interior", como forma de abraçar a mudança ("we change").</p>
+                    <div class="mt-4 font-bold text-[10px] uppercase">
+                        FICHA TÉCNICA<br>
+                        Música, Piano: Rogério Godinho<br>
+                        Letra: Ana Stilwell, Manuela Quaresma, Rogério Godinho<br>
+                        Voz Convida: Ana Stilwell<br>
+                        Bateria: André Silva<br>
+                        Baixo: Rui Pedro Pity<br>
+                    </div>
+                     <div class="mt-6 flex gap-4 uppercase tracking-widest text-[10px] font-bold">
+                        <a href="#" class="underline text-black">OUVIR "RESET"</a>
+                        <a href="#" class="underline text-black">VIDEOCLIP RESET</a>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <img src="https://placehold.co/800x600/0f766e/ffffff?text=Carrossel+Reset" class="w-full h-full object-cover">
+                </div>
+            </div>
+            
+            <div class="w-full bg-[#f4f4f4] py-8 flex justify-center">
+                 <img src="https://placehold.co/400x200/1f2937/ffffff?text=Dueto+Estúdio" class="h-32 w-auto object-cover border-4 border-white shadow-sm">
+            </div>
+
+        </div>
+
+        <!-- ================= PÁGINA: AGENDA ================= -->
+        <div id="page-agenda" class="page-section hidden-section w-full fade-in flex flex-col items-center py-20 px-4 md:px-8 max-w-4xl">
+            <h2 class="text-3xl font-light tracking-[0.2em] mb-12 text-center text-black">Agenda</h2>
+            
+            <div class="w-full bg-white shadow-sm border border-gray-200 p-8 flex flex-col items-center min-h-[400px]">
+                <div class="flex items-center gap-4 text-gray-500 font-bold mb-8">
+                     <i class="fa-solid fa-music text-2xl"></i>
+                     <span class="text-xl tracking-widest">Songkick</span>
+                </div>
+                
+                <p class="text-gray-500 text-center mt-10">De momento não existem datas agendadas.</p>
+                <p class="text-gray-400 text-sm text-center mt-2">Acompanhe as redes sociais para novidades.</p>
+            </div>
+        </div>
+
+        <!-- ================= PÁGINA: VIDEOS ================= -->
+        <div id="page-videos" class="page-section hidden-section w-full fade-in flex flex-col items-center py-20 px-4 md:px-8 max-w-6xl">
+            <h2 class="text-2xl md:text-3xl font-light tracking-[0.2em] mb-12 text-center border-b pb-4">VÍDEOS</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
+                <!-- Vídeo 1 -->
+                <div class="w-full aspect-video shadow-lg">
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/tlM8-lqNDr4" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <!-- Vídeo 2 (Exemplo: Grândola Vila Morena da tua imagem) -->
+                <div class="w-full aspect-video shadow-lg">
+                    <!-- Substitui o ID do vídeo pelo correto -->
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= PÁGINA: DISCOGRAFIA ================= -->
+        <div id="page-discografia" class="page-section hidden-section w-full fade-in flex flex-col items-center py-20 px-4 md:px-8 max-w-5xl">
+            <h2 class="text-2xl md:text-3xl font-light tracking-[0.2em] mb-12 text-center border-b pb-4">DISCOGRAFIA</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10 w-full text-center">
+                <!-- Álbum 1 -->
+                <div class="flex flex-col items-center">
+                    <img src="https://placehold.co/300x300/1a1b1e/ffffff?text=We+Change" alt="We Change" class="w-full h-auto shadow-md mb-4 hover:scale-105 transition-transform cursor-pointer">
+                    <h4 class="font-bold tracking-widest uppercase text-sm">We Change</h4>
+                    <p class="text-xs text-gray-500 mt-1">2023</p>
+                </div>
+                <!-- Álbum 2 -->
+                <div class="flex flex-col items-center">
+                    <img src="https://placehold.co/300x300/f3f4f6/333333?text=Virou+Silêncio" alt="Virou Silêncio" class="w-full h-auto shadow-md mb-4 hover:scale-105 transition-transform cursor-pointer">
+                    <h4 class="font-bold tracking-widest uppercase text-sm">Virou Silêncio</h4>
+                    <p class="text-xs text-gray-500 mt-1">Single</p>
+                </div>
+                 <!-- Álbum 3 -->
+                 <div class="flex flex-col items-center">
+                    <img src="https://placehold.co/300x300/e5e7eb/6b7280?text=Álbum+Anterior" alt="Album" class="w-full h-auto shadow-md mb-4 hover:scale-105 transition-transform cursor-pointer">
+                    <h4 class="font-bold tracking-widest uppercase text-sm">Álbum Anterior</h4>
+                    <p class="text-xs text-gray-500 mt-1">Ano</p>
+                </div>
+            </div>
+        </div>
+
+         <!-- ================= PÁGINA: LOJA ================= -->
+         <div id="page-loja" class="page-section hidden-section w-full fade-in flex flex-col items-center py-20 px-4 md:px-8 max-w-4xl text-center">
+            <h2 class="text-2xl md:text-3xl font-light tracking-[0.2em] mb-12 border-b pb-4">LOJA ONLINE</h2>
+            <i class="fa-solid fa-store text-4xl text-gray-300 mb-6"></i>
+            <p class="text-gray-600 mb-8">A loja online está a ser configurada na nova plataforma.</p>
+            <p class="text-sm">Para encomendar o álbum "We Change", por favor envia um e-mail para:<br>
+            <a href="mailto:info@rogeriogodinho.com" class="font-bold text-black hover:underline mt-2 inline-block">info@rogeriogodinho.com</a></p>
+        </div>
+
+        <!-- ================= PÁGINA: PRESS KIT ================= -->
+        <div id="page-presskit" class="page-section hidden-section w-full fade-in flex flex-col items-center py-20 px-4 md:px-8 max-w-4xl text-center">
+            <h2 class="text-2xl md:text-3xl font-light tracking-[0.2em] mb-12 border-b pb-4">PRESS KIT</h2>
+            <div class="w-full text-left text-gray-600 text-sm md:text-base leading-relaxed">
+                <p>
+                    <!-- POR FAVOR COLE AQUI O TEXTO DO SEU PRESS KIT -->
+                    [Conteúdo do Press Kit a inserir aqui. Pode incluir links para download de fotos em alta resolução, rider técnico, etc.]
+                </p>
+            </div>
+        </div>
+
+        <!-- ================= PÁGINA: AGENDA ================= -->
+        <div id="page-agenda" class="page-section hidden-section w-full fade-in flex flex-col items-center py-20 px-4 md:px-8 max-w-4xl text-center">
+            <h2 class="text-2xl md:text-3xl font-light tracking-[0.2em] mb-12 border-b pb-4">AGENDA</h2>
+             <div class="w-full text-left text-gray-600 text-sm md:text-base leading-relaxed">
+                <p>
+                    <!-- POR FAVOR COLE AQUI AS DATAS DA SUA AGENDA -->
+                    [Datas da Agenda a inserir aqui. Ex: Data - Local - Cidade]
+                </p>
+            </div>
+        </div>
+
+        <!-- ================= PÁGINA: CONTATOS ================= -->
+        <div id="page-contatos" class="page-section hidden-section w-full fade-in flex flex-col items-center py-20 px-4 md:px-8 max-w-5xl">
+            <h2 class="text-2xl md:text-3xl font-light tracking-[0.2em] mb-12 text-center border-b pb-4 w-full">CONTATOS</h2>
+
+            <div class="flex flex-col md:flex-row w-full gap-12 justify-between items-start mt-8">
+                <!-- Info Esquerda -->
+                <div class="w-full md:w-1/2 flex flex-col space-y-10 text-center md:text-left">
+                    
+                    <!-- Email -->
+                    <div>
+                        <h3 class="text-lg font-bold tracking-widest uppercase mb-2 text-black">Email</h3>
+                        <a href="mailto:info@rogeriogodinho.com" class="text-gray-600 hover:text-black transition-colors underline decoration-1 underline-offset-4 text-base">info@rogeriogodinho.com</a>
+                    </div>
+
+                    <!-- Booking -->
+                    <div>
+                        <h3 class="text-lg font-bold tracking-widest uppercase mb-1 text-black">Booking</h3>
+                        <p class="text-sm text-gray-800 font-bold mb-2">(CultWind Productions)</p>
+                        <a href="mailto:producao@cultwind.pt" class="text-gray-600 hover:text-black transition-colors underline decoration-1 underline-offset-4 text-base">producao@cultwind.pt</a>
+                    </div>
+
+                    <!-- Redes Sociais -->
+                    <div class="flex flex-col items-center md:items-start">
+                        <h3 class="text-lg font-bold tracking-widest uppercase mb-6 text-black">Redes Sociais</h3>
+        <!-- ================= PÁGINA: CONTATOS (AGORA REDES SOCIAIS / LINKS COMO O PRINT) ================= -->
+        <div id="page-contatos" class="page-section hidden-section w-full fade-in flex flex-col items-center py-20 px-4 md:px-8 max-w-4xl text-left">
+            <div class="w-full space-y-8 text-sm text-gray-800 font-light ml-0 md:ml-20">
+                <h3 class="text-lg font-normal mb-6 text-black">Social Media Links</h3>
+                
+                <p>Website: <a href="https://www.rogeriogodinho.com" target="_blank" class="text-gray-500 hover:text-black underline underline-offset-4 decoration-1 transition-colors">https://www.rogeriogodinho.com</a></p>
+                
+                <p>Spotify Artist URL: <a href="https://open.spotify.com/artist/6SKhjfskd7fwoosksF1fNP" target="_blank" class="text-gray-500 hover:text-black underline underline-offset-4 decoration-1 transition-colors">https://spoti.fi/3uua...</a></p>
+                
+                <p>Press Kit: <a href="#" onclick="showPage('presskit')" class="text-gray-500 hover:text-black underline underline-offset-4 decoration-1 transition-colors">https://www.rogeriogodinho.com/epk</a></p>
+                
+                <p>YouTube: <a href="https://www.youtube.com/channel/UC6KZWwv52GjC-U7_zeoF-NA" target="_blank" class="text-gray-500 hover:text-black underline underline-offset-4 decoration-1 transition-colors">https://www.youtube.com/rogeriogodinho</a></p>
+                
+                <p>Facebook: <a href="https://www.facebook.com/rogeriogodinhopage" target="_blank" class="text-gray-500 hover:text-black underline underline-offset-4 decoration-1 transition-colors">https://www.facebook.com/rogeriogodinhopage</a></p>
+                
+                <p>Instagram: <a href="https://www.instagram.com/rogerio.godinho.music" target="_blank" class="text-gray-500 hover:text-black underline underline-offset-4 decoration-1 transition-colors">https://www.instagram.com/rogerio.godinho.music</a></p>
+                
+                <div class="pt-8">
+                    <p>Email:<br>
+                    <a href="mailto:info@rogeriogodinho.com" class="text-gray-500 hover:text-black underline underline-offset-4 decoration-1 transition-colors">info@rogeriogodinho.com</a></p>
+                </div>
+            </div>
+            
+            <div class="w-full bg-[#f9f9f9] mt-24 py-4 border-t border-b border-gray-200 flex justify-center gap-6">
+                 <a href="https://open.spotify.com/artist/6SKhjfskd7fwoosksF1fNP" target="_blank" class="text-xl text-black hover:text-gray-500 transition-colors"><i class="fa-brands fa-spotify"></i></a>
+                 <a href="https://music.apple.com/us/artist/rog%C3%A9rio-godinho/1236136399" target="_blank" class="text-xl text-black hover:text-gray-500 transition-colors"><i class="fa-brands fa-apple"></i></a>
+                 <a href="https://www.instagram.com/rogerio.godinho.music" target="_blank" class="text-xl text-black hover:text-gray-500 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                 <a href="https://www.facebook.com/rogeriogodinhopage" target="_blank" class="text-xl text-black hover:text-gray-500 transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                 <a href="https://www.youtube.com/channel/UC6KZWwv52GjC-U7_zeoF-NA" target="_blank" class="text-xl text-black hover:text-gray-500 transition-colors"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
 
     </main>
 
     <!-- Rodapé -->
-    <footer class="bg-white py-12 text-center text-xs text-gray-500 border-t border-gray-100">
-        <div class="flex justify-center gap-6 mb-6">
-            <a href="#" class="text-gray-400 hover:text-black transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
-            <a href="#" class="text-gray-400 hover:text-black transition-colors"><i class="fa-brands fa-facebook-f text-xl"></i></a>
-            <a href="#" class="text-gray-400 hover:text-black transition-colors"><i class="fa-brands fa-youtube text-xl"></i></a>
-            <a href="#" class="text-gray-400 hover:text-black transition-colors"><i class="fa-brands fa-spotify text-xl"></i></a>
-            <a href="#" class="text-gray-400 hover:text-black transition-colors"><i class="fa-brands fa-apple text-xl"></i></a>
-        </div>
-        <p>© 2026 by Rogério Godinho.</p>
+    <footer class="w-full bg-white py-6 text-center text-[10px] text-gray-500 mt-auto border-t-[8px] border-gray-100 shadow-[0_-10px_20px_rgba(0,0,0,0.02)]">
+        <p>All rights reserved © 2023</p>
     </footer>
 
+    <!-- Lógica em JavaScript para mudar as páginas sem sair do ficheiro -->
+    <script>
+        function showPage(pageId) {
+            // 1. Ocultar todas as secções
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.add('hidden-section');
+            });
+
+            // 2. Mostrar a secção escolhida
+            const activeSection = document.getElementById('page-' + pageId);
+            if(activeSection) {
+                activeSection.classList.remove('hidden-section');
+            }
+
+            // 3. Atualizar o aspeto do menu (sublinhado ativo)
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('data-target') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Rolar para o topo suavemente
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
 </body>
 </html>
